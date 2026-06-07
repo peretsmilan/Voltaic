@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltaic - DOCS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html, body {
+            width: 100%; 
+            height: 100%;
+            background: #07060e;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            overflow-y: auto;
+        }
+
+        .grain {
+            position: fixed; 
+            inset: 0; 
+            z-index: 1;
+            opacity: .04; 
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .docs-container {
+            position: relative; 
+            z-index: 2;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 60px 24px 80px 24px;
+            text-align: center;
+        }
+
+        .btn-back {
+            display: inline-flex; 
+            align-items: center; 
+            gap: 7px;
+            font-size: 14px; 
+            font-weight: 500; 
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.14); 
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative; 
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform .2s, box-shadow .25s;
+            margin-bottom: 40px;
+        }
+
+        .btn-back::before {
+            content: '';
+            position: absolute; 
+            inset: 0;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.15), rgba(255,255,255,0));
+            transform: translateX(-100%);
+            transition: transform .5s;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-back:hover::before { 
+            transform: translateX(100%); 
+        }
+
+        .btn-back:active { 
+            transform: translateY(0); 
+        }
+
+        .arrow {
+            font-size: 16px; 
+            transition: transform .2s;
+            display: inline-block;
+        }
+
+        .btn-back:hover .arrow { 
+            transform: translateX(-3px); 
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #c4b5fd, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            margin-top: 48px;
+            margin-bottom: 14px;
+            color: #c4b5fd;
+        }
+
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            color: #f9a8d4;
+        }
+
+        p {
+            font-size: 15px; 
+            font-weight: 300;
+            color: rgba(255, 255, 255, .65);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="docs-container">
+        
+        <a href="index.html" class="btn-back">
+            <span class="arrow">←</span> Go Back
+        </a>
+
+        <h1>Voltaic Documentation</h1>
+        <p>Docs and resources to help you publish, share, and discover audio and lyrics on Voltaic.</p>
+
+        <h2>About the Platform</h2>
+        <p>Voltaic is an open showcase ecosystem built for independent creators, musicians, and writers. Our platform bridges the gap between raw audio production and meaningful written expressions, allowing anyone to broadcast their musical art directly to an active audience.</p>
+
+        <h2>The Distribution Pipeline</h2>
+        <p>Publishing your material through our transmission system follows a direct, streamlined process to get your creation noticed instantly.</p>
+
+        <h3>1. Audio Uploading</h3>
+        <p>Creators can upload digital audio streams directly to our database. Our systems process your master tracks cleanly to preserve data integrity and playback quality across all user devices.</p>
+
+        <h3>2. Synchronizing Lyrics</h3>
+        <p>Alongside your audio tracks, you can draft, edit, and format text strings containing your lyrics. This allows listeners to interact deeply with your narrative design while streaming your content.</p>
+
+        <h3>3. Global Publishing</h3>
+        <p>Once you finalize your files and click deploy, the compilation goes live instantly. Every single confirmed publication is injected straight into the global feed directly on the front discovery matrix of Voltaic.</p>
+
+        <h2>Community Access</h2>
+        <p>All items hosted on the main page are fully accessible to our consumer network. Listeners can explore new audio fragments, read accompanying lyric prints, and track metrics from global independent artists seamlessly.</p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltaic - Terms of Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html, body {
+            width: 100%; 
+            height: 100%;
+            background: #07060e;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            overflow-y: auto;
+        }
+
+        .grain {
+            position: fixed; 
+            inset: 0; 
+            z-index: 1;
+            opacity: .04; 
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Content Wrapper */
+        .tos-container {
+            position: relative; 
+            z-index: 2;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 60px 24px 80px 24px;
+            text-align: center;
+        }
+
+        .btn-back {
+            display: inline-flex; 
+            align-items: center; 
+            gap: 7px;
+            font-size: 14px; 
+            font-weight: 500; 
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.14); 
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative; 
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform .2s, box-shadow .25s;
+            margin-bottom: 40px;
+        }
+
+        .btn-back::before {
+            content: '';
+            position: absolute; 
+            inset: 0;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.15), rgba(255,255,255,0));
+            transform: translateX(-100%);
+            transition: transform .5s;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-back:hover::before { 
+            transform: translateX(100%); 
+        }
+
+        .btn-back:active { 
+            transform: translateY(0); 
+        }
+
+        .arrow {
+            font-size: 16px; 
+            transition: transform .2s;
+            display: inline-block;
+        }
+
+        .btn-back:hover .arrow { 
+            transform: translateX(-3px); 
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #c4b5fd, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            color: #c4b5fd;
+        }
+
+        p {
+            font-size: 15px; 
+            font-weight: 300;
+            color: rgba(255, 255, 255, .65);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="tos-container">
+        <a href="index.html" class="btn-back">
+            <span class="arrow">←</span> Go Back
+        </a>
+
+        <h1>Terms of Service</h1>
+        <p>Welcome to Voltaic. By accessing or using our website, services, or applications, you agree to be bound by these Terms of Service. If you do not agree to all of these terms, please do not use our platform.</p>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>The services that Voltaic provides to you are subject to the following Terms of Service. Voltaic reserves the right to update these terms at any time without notice to you. The most current version of the terms can be reviewed by clicking on the website's legal links.</p>
+
+        <h2>2. Description of Service</h2>
+        <p>Voltaic provides users with access to a variety of resources, including communication tools, download areas, and product information. You understand and agree that the service may include certain communications from Voltaic, such as service announcements and administrative messages.</p>
+
+        <h2>3. User Conduct</h2>
+        <p>As a condition of your use of the services, you warrant to Voltaic that you will not use the services for any purpose that is unlawful or prohibited by these terms, conditions, and notices. You may not use the services in any manner that could damage, disable, overburden, or impair any Voltaic server.</p>
+
+        <h2>4. Account Security</h2>
+        <p>If any of the services require you to open an account, you must complete the registration process by providing us with current, complete, and accurate information as prompted by the applicable registration form. You are entirely responsible for maintaining the confidentiality of your password and account.</p>
+
+        <h2>5. Limitation of Liability</h2>
+        <p>In no event shall Voltaic or its suppliers be liable for any damages whatsoever arising out of or in connection with the use or performance of software, documents, provision of or failure to provide services, or information available from the services.</p>
+
+        <h2>6. Termination</h2>
+        <p>Voltaic reserves the right, in its sole discretion, to terminate your access to any or all of the services and the related services or any portion thereof at any time, without notice.</p>
+    </div>
+
+</body>
+</html>
