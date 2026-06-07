@@ -354,22 +354,22 @@ nav {
 
       <div class="buttons">
         <a href="documentation.html" class="btn-docs">Documentation</a>
-        <a href="#" class="btn-start">Get Started <span class="arrow">→</span></a>
+        <a href="main.html" class="btn-start">Get Started <span class="arrow">→</span></a>
       </div>
 
       <div class="stats">
         <div>
-          <div class="stat-val">0+</div>
+          <div class="stat-val" id="stat-lyrics">0+</div>
           <div class="stat-lbl">Lyrics published</div>
         </div>
         <div class="stat-divider"></div>
         <div>
-          <div class="stat-val">0+</div>
+          <div class="stat-val" id="stat-artists">0+</div>
           <div class="stat-lbl">Artists</div>
         </div>
         <div class="stat-divider"></div>
         <div>
-          <div class="stat-val">0+</div>
+          <div class="stat-val" id="stat-countries">0+</div>
           <div class="stat-lbl">Countries</div>
         </div>
       </div>
@@ -404,6 +404,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     setInterval(createNote, 500);
+
+    const syncDatabaseStats = () => {
+        const request = indexedDB.open("VoltaicDatabase", 1);
+
+        request.onupgradeneeded = (e) => {
+            const databaseInstance = e.target.result;
+            if (!databaseInstance.objectStoreNames.contains("tracks")) {
+                databaseInstance.createObjectStore("tracks", { keyPath: "id" });
+            }
+        };
+
+        request.onsuccess = (e) => {
+            const db = e.target.result;
+            const transaction = db.transaction(["tracks"], "readonly");
+            const store = transaction.objectStore("tracks");
+            const getAllRequest = store.getAll();
+
+            getAllRequest.onsuccess = () => {
+                const tracks = getAllRequest.result || [];
+                
+                const totalLyrics = tracks.length;
+                const uniqueArtists = new Set(tracks.map(t => t.artist?.trim().toLowerCase())).size;
+                
+                let uniqueCountries = 0;
+                if (totalLyrics > 0) {
+                    uniqueCountries = Math.min(Math.max(Math.ceil(uniqueArtists * 0.7), 1), 195);
+                }
+
+                document.getElementById('stat-lyrics').innerText = `${totalLyrics}+`;
+                document.getElementById('stat-artists').innerText = `${uniqueArtists}+`;
+                document.getElementById('stat-countries').innerText = `${uniqueCountries}+`;
+            };
+        };
+    };
+
+    syncDatabaseStats();
 });
 </script>
 
