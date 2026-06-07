@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+
+    <title>Welcome to Voltaic | By DangerEditz</title>
+</head>
+
+<body>
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Voltaic</h1>
+            <p>
+                Welcome to Voltaic! To access this website and all of its features,
+                make sure to sign up/sign in!
+            </p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container" id="container">
+
+        <!-- SIGN UP -->
+        <div class="form-container sign-up">
+            <form>
+                <h1>Create Account</h1>
+
+                <div class="social-icons">
+                    <a href="javascript:void(0)" class="icon google-btn">
+                        <i class="fa-brands fa-google-plus-g"></i>
+                    </a>
+
+                    <a href="javascript:void(0)" class="icon github-btn">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <span>or use your email for registration</span>
+
+                <input type="text" id="signup-name" placeholder="Name">
+                <input type="email" id="signup-email" placeholder="Email">
+                <input type="password" id="signup-password" placeholder="Password">
+
+                <button id="signup-btn" type="button">Sign Up</button>
+            </form>
+        </div>
+
+        <!-- SIGN IN -->
+        <div class="form-container sign-in">
+            <form>
+                <h1>Sign In</h1>
+
+                <div class="social-icons">
+                    <a href="javascript:void(0)" class="icon google-btn">
+                        <i class="fa-brands fa-google-plus-g"></i>
+                    </a>
+
+                    <a href="javascript:void(0)" class="icon github-btn">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <span>or use your email password</span>
+
+                <input type="email" id="login-email" placeholder="Email">
+                <input type="password" id="login-password" placeholder="Password">
+
+                <a href="#">Forget Your Password?</a>
+
+                <button id="login-btn" type="button">Sign In</button>
+            </form>
+        </div>
+
+        <!-- TOGGLE PANEL -->
+        <div class="toggle-container">
+            <div class="toggle">
+
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Enter your personal details to access all features</p>
+
+                    <!-- FIXED: removed hidden -->
+                    <button id="login">Sign In</button>
+                </div>
+
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Register with your personal details to access all features</p>
+
+                    <!-- FIXED: removed hidden -->
+                    <button id="register">Sign Up</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Voltaic. Built by DangerEditz.</p>
+    </footer>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
+
+    <script src="login.js"></script>
+
+</body>
+</html>

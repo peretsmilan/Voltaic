@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Mozilla+Text:wght@200..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Mozilla Headline', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #050408, #0b0910);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    background-color: #0d0b10;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+}
+
+.container h1 {
+    color: #ffffff;
+}
+
+.container p {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.3px;
+    margin: 20px 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.container span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.container a {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    text-decoration: none;
+    margin: 15px 0 10px;
+    transition: color 0.2s ease;
+}
+
+.container a:hover {
+    color: #c084fc;
+}
+
+.container input {
+    background-color: #15121a;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    margin: 8px 0;
+    padding: 10px 15px;
+    font-size: 13px;
+    border-radius: 8px;
+    width: 100%;
+    outline: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.container input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.container input:focus {
+    border-color: #4c0691;
+    box-shadow: 0 0 0 2px rgba(76, 6, 145, 0.3);
+}
+
+.container button {
+    background: linear-gradient(90deg, #000000, #360369, #4c0691);
+    background-size: 150% auto;
+    color: #fff;
+    font-size: 12px;
+    padding: 10px 45px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-position 0.3s ease, border-color 0.2s ease;
+}
+
+.container button:hover {
+    transform: translateY(-1px);
+    background-position: right center;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.toggle-panel button {
+    background: #ffffff;
+    color: #050408;
+    border: none;
+}
+
+.toggle-panel button:hover {
+    background: #e5e5e5;
+    transform: translateY(-1px);
+}
+
+.container form {
+    background-color: #0d0b10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    height: 100%;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.sign-in {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.container.active .sign-in {
+    transform: translateX(100%);
+}
+
+.sign-up {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.container.active .sign-up {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: move 0.6s;
+}
+
+@keyframes move {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+.social-icons {
+    margin: 20px 0;
+}
+
+.social-icons a {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #15121a;
+    color: #ffffff;
+    border-radius: 20%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 3px;
+    width: 40px;
+    height: 40px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-icons a:hover {
+    border-color: #4c0691;
+    color: #c084fc;
+    background-color: rgba(76, 6, 145, 0.1);
+}
+
+.toggle-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    border-radius: 150px 0 0 100px;
+    z-index: 1000;
+}
+
+.container.active .toggle-container {
+    transform: translateX(-100%);
+    border-radius: 0 150px 100px 0;
+}
+
+.toggle {
+    height: 100%;
+    width: 200%;
+    background: linear-gradient(135deg, #000000, #1c023a, #4c0691);
+    color: #fff;
+    position: relative;
+    left: -100%;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.container.active .toggle {
+    transform: translateX(50%);
+}
+
+.toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 30px;
+    text-align: center;
+    top: 0;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.toggle-left {
+    transform: translateX(-200%);
+}
+
+.container.active .toggle-left {
+    transform: translateX(0);
+}
+
+.toggle-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.container.active .toggle-right {
+    transform: translateX(200%);
+}
+
+.hero {
+    width: 100%;
+    padding: 60px 20px 40px 20px;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-family: "Mozilla Headline", sans-serif;
+    font-size: 52px;
+    margin: 0;
+    color: white;
+}
+
+.hero p {
+    font-family: "Mozilla Text", sans-serif;
+    margin-top: 10px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px 10px;
+    margin-top: 30px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    font-family: "Mozilla Text", sans-serif;
+    background: transparent;
+    transition: opacity 0.2s ease;
+}
+
+.footer p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+.footer:hover {
+    opacity: 1;
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.loader-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px 35px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-family: "Mozilla Text", sans-serif;
+    backdrop-filter: blur(10px);
+}
+
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 5px solid rgba(255, 255, 255, 0.05);
+    border-top-color: #4c0691;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
